@@ -1,0 +1,230 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/inter';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens ---------- */
+:root {
+  --k-bg: #f8faf9;
+  --k-surface: #ffffff;
+  --k-surface-2: #eef3f1;
+  --k-line: #d6e0dd;
+  --k-text: #102a38;
+  --k-muted: #4a5f6a;
+  --k-primary: #087f78;
+  --k-primary-ink: #ffffff;
+  --k-primary-soft: #ddf4ed;
+  --k-blue: #4976ad;
+  --k-blue-soft: #e3ebf5;
+  --k-neutral: #7b8a90;
+  --k-success: #2b8a52;
+  --k-success-soft: #e0f2e7;
+  --k-warn: #b4472f;
+  --k-warn-soft: #f9e6e1;
+  --k-skin: #c99a7d;
+  --k-cloth-top: #4976ad;
+  --k-cloth-bottom: #284456;
+  --k-bone: #e9e1d3;
+  --k-bone-line: #b6a88f;
+  --k-organ: #e8c9c0;
+  --k-organ-line: #b98c80;
+  color-scheme: light;
+}
+.dark {
+  --k-bg: #0d191e;
+  --k-surface: #16272e;
+  --k-surface-2: #1d323a;
+  --k-line: #2a424b;
+  --k-text: #e6efed;
+  --k-muted: #9fb4b7;
+  --k-primary: #3dbab0;
+  --k-primary-ink: #082023;
+  --k-primary-soft: #143a3a;
+  --k-blue: #7fa7d8;
+  --k-blue-soft: #1b2f44;
+  --k-neutral: #8d9ca1;
+  --k-success: #5cc98a;
+  --k-success-soft: #173528;
+  --k-warn: #ef8a72;
+  --k-warn-soft: #3a211c;
+  --k-skin: #b98a6e;
+  --k-cloth-top: #5a86bd;
+  --k-cloth-bottom: #3a5a6e;
+  --k-bone: #3a4448;
+  --k-bone-line: #7c8b8f;
+  --k-organ: #5b4542;
+  --k-organ-line: #a07d75;
+  color-scheme: dark;
+}
+
+@theme {
+  --font-display: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--k-bg);
+  --color-surface: var(--k-surface);
+  --color-surface-2: var(--k-surface-2);
+  --color-line: var(--k-line);
+  --color-ink: var(--k-text);
+  --color-muted: var(--k-muted);
+  --color-primary: var(--k-primary);
+  --color-primary-ink: var(--k-primary-ink);
+  --color-primary-soft: var(--k-primary-soft);
+  --color-blue: var(--k-blue);
+  --color-blue-soft: var(--k-blue-soft);
+  --color-neutral: var(--k-neutral);
+  --color-success: var(--k-success);
+  --color-success-soft: var(--k-success-soft);
+  --color-warn: var(--k-warn);
+  --color-warn-soft: var(--k-warn-soft);
+  --color-navy: #102a38;
+  --color-mint: #ddf4ed;
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.875rem;
+}
+
+/* ---------- Base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--k-bg);
+}
+body {
+  margin: 0;
+  background: var(--k-bg);
+  color: var(--k-text);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+:focus-visible {
+  outline: 3px solid var(--k-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+/* Prose for learning articles */
+.prose-k p { margin: 0 0 0.9em; line-height: 1.65; }
+.prose-k h3 { font-size: 1.05rem; font-weight: 700; margin: 1.4em 0 0.5em; }
+.prose-k ul { margin: 0 0 1em; padding-left: 1.2em; list-style: disc; }
+.prose-k li { margin: 0.3em 0; line-height: 1.55; }
+
+/* Respect reduced motion globally (the app also exposes an in-app setting). */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Artwork palette ----------
+ * The app art follows the theme. The lesson stage (.k-stage) pins a light
+ * "paper" palette so rendered videos and live playback look identical. */
+:root, .k-stage {
+  --a-paper: #fbfcfb;
+  --a-ink: #102a38;
+  --a-muted: #4f6470;
+  --a-outline: #9fb0b5;
+  --a-muscle: #c4685c;
+  --a-muscle-fiber: #e3a196;
+  --a-bone: #ece5d8;
+  --a-bone-line: #b5a68c;
+  --a-organ: #edd3cb;
+  --a-organ-line: #b9897d;
+  --a-skin: #c99a7d;
+  --a-hair: #3b3330;
+  --a-top: #4976ad;
+  --a-bottom: #284456;
+  --a-shoe: #1c2f3b;
+  --a-furniture: #c9d3d1;
+  --a-teal: #087f78;
+  --a-blue: #4976ad;
+  --a-warn: #b4472f;
+  --a-green: #2b8a52;
+}
+.dark {
+  --a-paper: #16272e;
+  --a-ink: #e6efed;
+  --a-muted: #9fb4b7;
+  --a-outline: #4b636b;
+  --a-muscle: #c4685c;
+  --a-muscle-fiber: #dd9286;
+  --a-bone: #3d4a4d;
+  --a-bone-line: #7d8e91;
+  --a-organ: #6b5552;
+  --a-organ-line: #a8847b;
+  --a-skin: #b88a6f;
+  --a-hair: #241f1d;
+  --a-top: #5a86bd;
+  --a-bottom: #3c5d72;
+  --a-shoe: #0f1c23;
+  --a-furniture: #34494f;
+  --a-teal: #3dbab0;
+  --a-blue: #7fa7d8;
+  --a-warn: #ef8a72;
+  --a-green: #5cc98a;
+}
+.dark .k-stage {
+  --a-paper: #fbfcfb;
+  --a-ink: #102a38;
+  --a-muted: #4f6470;
+  --a-outline: #9fb0b5;
+  --a-muscle: #c4685c;
+  --a-muscle-fiber: #e3a196;
+  --a-bone: #ece5d8;
+  --a-bone-line: #b5a68c;
+  --a-organ: #edd3cb;
+  --a-organ-line: #b9897d;
+  --a-skin: #c99a7d;
+  --a-hair: #3b3330;
+  --a-top: #4976ad;
+  --a-bottom: #284456;
+  --a-shoe: #1c2f3b;
+  --a-furniture: #c9d3d1;
+  --a-teal: #087f78;
+  --a-blue: #4976ad;
+  --a-warn: #b4472f;
+  --a-green: #2b8a52;
+}
+
+.k-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: k-draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+}
+@keyframes k-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Headings receive programmatic focus on navigation (for screen readers) without a visible ring. */
+[tabindex='-1']:focus {
+  outline: none;
+}
