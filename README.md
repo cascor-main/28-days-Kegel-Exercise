@@ -94,41 +94,13 @@ The app's own **Settings → Install the app** page shows these steps and offers
 4. Deploy. HTTPS is automatic, and service workers need it.
 
 ### GitHub Pages
-1. In the repository, open **Settings**, then **Pages**, and set **Source** to **GitHub Actions**.
-2. Add `.github/workflows/pages.yml` with the content below, then push to `main`:
+The repository includes `.github/workflows/pages.yml`. On every push to `main` it installs dependencies, runs the unit tests, builds, and publishes `dist/` to GitHub Pages. It can also be started by hand from the **Actions** tab.
 
-```yaml
-name: Deploy to GitHub Pages
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - id: deployment
-        uses: actions/deploy-pages@v4
-```
+One-time setup in the repository:
+1. Open **Settings**, then **Pages**, and set **Source** to **GitHub Actions**.
+2. For a private repository, Pages needs a paid GitHub plan (Pro, Team or Enterprise). The published site is public even when the repository is private.
 
-The workflow is not included in the repository on purpose, so nothing is published until you add it.
+The site is served from `https://<owner>.github.io/<repository>/`. The relative `base: './'` and hash routing mean no extra path configuration is needed.
 
 ### Capacitor (optional native wrapper)
 The build is Capacitor-ready: relative asset paths, hash routing, no server. To wrap it:

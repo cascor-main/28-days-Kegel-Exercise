@@ -17,6 +17,7 @@ Free, private, offline-first PWA: a guided 28-day pelvic floor program for adult
 
 ## Commands
 `npm run dev` · `npm run build` · `npm run preview` · `npm run test` · `npm run test:e2e` · `npm run videos` · `npm run screenshots`
+Deploy: `.github/workflows/pages.yml` publishes `dist/` to GitHub Pages on every push to `main`.
 
 ## Rules
 - Conservative, non-clinical wording; never claim clinical validation.
