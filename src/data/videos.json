@@ -1,0 +1,38 @@
+{
+  "v01-general": {
+    "duration": 46
+  },
+  "v01-male": {
+    "duration": 46
+  },
+  "v01-female": {
+    "duration": 46
+  },
+  "v02-general": {
+    "duration": 44
+  },
+  "v02-male": {
+    "duration": 44
+  },
+  "v02-female": {
+    "duration": 44
+  },
+  "v03": {
+    "duration": 38
+  },
+  "v04": {
+    "duration": 38
+  },
+  "v05": {
+    "duration": 38
+  },
+  "v06": {
+    "duration": 46
+  },
+  "v07": {
+    "duration": 68
+  },
+  "v08": {
+    "duration": 50
+  }
+}
