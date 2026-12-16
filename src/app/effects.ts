@@ -4,7 +4,9 @@ import { useReducedMotion } from '../lib/useReducedMotion';
 import { dateKey } from '../store/db';
 import { useSessions } from '../store/hooks';
 import { practisedToday } from '../store/progress';
-import { reminderDue, showReminder } from '../engine/reminders';
+import { reminderDue, reminderText, showReminder } from '../engine/reminders';
+import { isNative } from '../native/platform';
+import { nativeSyncReminder } from '../native/notify';
 
 const darkQuery = '(prefers-color-scheme: dark)';
 const subDark = (cb: () => void) => {
@@ -44,7 +46,12 @@ export function useReminderScheduler() {
   const lang = useSettings((s) => s.language);
   const sessions = useSessions();
   useEffect(() => {
-    if (!reminder.enabled) return;
+    if (!isNative()) return;
+    const { title, body } = reminderText(lang, reminder.discreet);
+    void nativeSyncReminder(reminder.enabled, reminder.time, title, body).catch(() => undefined);
+  }, [reminder.enabled, reminder.time, reminder.discreet, lang]);
+  useEffect(() => {
+    if (!reminder.enabled || isNative()) return;
     const check = async () => {
       const now = new Date();
       const today = dateKey(now);
@@ -79,6 +86,7 @@ if (typeof window !== 'undefined') {
 }
 
 export function isStandalone(): boolean {
+  if (isNative()) return true;
   return window.matchMedia?.('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 }
 

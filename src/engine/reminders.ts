@@ -1,9 +1,12 @@
 import { UI } from '../i18n/ui';
 import type { Lang } from '../i18n/types';
+import { isNative } from '../native/platform';
+import { nativeRequestNotifications } from '../native/notify';
 
-export const notificationsSupported = () => typeof window !== 'undefined' && 'Notification' in window;
+export const notificationsSupported = () => isNative() || (typeof window !== 'undefined' && 'Notification' in window);
 
 export async function requestNotificationPermission(): Promise<NotificationPermission | 'unsupported'> {
+  if (isNative()) return nativeRequestNotifications().catch(() => 'denied' as const);
   if (!notificationsSupported()) return 'unsupported';
   if (Notification.permission !== 'default') return Notification.permission;
   return Notification.requestPermission();
@@ -16,7 +19,7 @@ export function reminderText(lang: Lang, discreet: boolean) {
 }
 
 export async function showReminder(lang: Lang, discreet: boolean) {
-  if (!notificationsSupported() || Notification.permission !== 'granted') return false;
+  if (isNative() || !notificationsSupported() || Notification.permission !== 'granted') return false;
   const { title, body } = reminderText(lang, discreet);
   const opts: NotificationOptions = { body, icon: './icons/icon-192.png', badge: './icons/icon-192.png', tag: 'k28-daily' };
   try {

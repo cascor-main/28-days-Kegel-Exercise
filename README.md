@@ -102,24 +102,34 @@ One-time setup in the repository:
 
 The site is served from `https://<owner>.github.io/<repository>/`. The relative `base: './'` and hash routing mean no extra path configuration is needed.
 
-### Capacitor (optional native wrapper)
-The build is Capacitor-ready: relative asset paths, hash routing, no server. To wrap it:
+### Android app (APK)
+The `android/` folder is a Capacitor 9 project that bundles the built web app, so the Android app works fully offline.
+
+- **Download:** every push to `main` runs `.github/workflows/android.yml`, which builds the APK and attaches it to a new GitHub Release. Open the repository's **Releases** page on your phone, download the latest `kegel28-*.apk`, and allow installs from your browser when Android asks.
+- **Pull requests:** the same workflow builds the APK and keeps it as a downloadable workflow artifact, without publishing a release.
+
+Differences from the browser version:
+- **Daily reminder:** a real scheduled notification that arrives at the chosen time even when the app is closed (Android asks for notification permission when you turn it on).
+- **Voice guidance:** uses the phone's text-to-speech engine.
+- **Export and calendar file:** open the Android share sheet (save to Files, Drive, email, and so on) instead of downloading.
+
+Signing: the APK is currently signed with a debug key that changes on every build. Android only installs an update over an existing copy when the key matches, so before installing a newer build, **export your progress** (Settings → Data), uninstall the old app, install the new one, and import. The Gradle config already reads a permanent release key from `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD` for when one is set up.
+
+Building locally needs Node 24, JDK 21 and the Android SDK:
 
 ```bash
-npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/ios
+npm run android:sync
 ```
 
 ```bash
-npx cap init "Kegel 28" com.example.kegel28 --web-dir dist
+cd android && ./gradlew assembleDebug
 ```
 
-```bash
-npm run build && npx cap add android && npx cap sync
-```
+To regenerate the launcher icons and splash screens from the one-line mark, run `npm run android:assets`.
 
 ## Reminders: what browsers can and cannot do
 
-A web app cannot schedule a notification while it is fully closed unless it has a push server, and Kegel 28 deliberately has none. So:
+(The Android app schedules real daily notifications; see above.) A web app cannot schedule a notification while it is fully closed unless it has a push server, and Kegel 28 deliberately has none. So:
 - With **Daily reminder** on (notification permission is requested only when you turn it on), a reminder appears at your chosen time while the app is open or still running in the background. It is skipped if you have already practised that day.
 - For reliable reminders, **Download calendar reminder** saves an `.ics` file with a repeating daily event, which you can add to your phone's calendar.
 - With **Discreet** on (the default), the notification says "Time for your daily routine" without naming the exercise.

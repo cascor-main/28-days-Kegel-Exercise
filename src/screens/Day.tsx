@@ -145,7 +145,7 @@ export function DayScreen({ n }: { n: number }) {
         <NoteEditor day={n} label={t(UI.progress.dayNote, { n })} />
       </Panel>
 
-      <div className="sticky bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-20 mb-6 lg:bottom-4">
+      <div className="sticky bottom-[calc(5.5rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom)))] z-20 mb-6 lg:bottom-4">
         <Button size="lg" block className="shadow-lg" icon={<Play size={20} aria-hidden />} onClick={() => navigate(`/play?src=program&day=${n}`)}>
           {t(done ? UI.day.repeat : UI.day.start, { n })}
         </Button>

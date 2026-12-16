@@ -18,6 +18,7 @@ Free, private, offline-first PWA: a guided 28-day pelvic floor program for adult
 ## Commands
 `npm run dev` · `npm run build` · `npm run preview` · `npm run test` · `npm run test:e2e` · `npm run videos` · `npm run screenshots`
 Deploy: `.github/workflows/pages.yml` publishes `dist/` to GitHub Pages on every push to `main`.
+Android: Capacitor 9 project in `android/` (CLI needs Node 24); `.github/workflows/android.yml` builds the APK and releases it on `main`. Native adapters live in `src/native/` behind `isNative()`.
 
 ## Rules
 - Conservative, non-clinical wording; never claim clinical validation.

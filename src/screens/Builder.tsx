@@ -23,7 +23,7 @@ export function BuilderScreen() {
     <Shell tab="train" back="/train" title={t(UI.builder.title)}>
       <PageHeader title={t(UI.builder.title)} subtitle={t(UI.builder.saved)} />
 
-      <Panel className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 mb-5 flex items-center justify-between gap-4 p-4 shadow-sm">
+      <Panel className="sticky top-[calc(3.5rem+var(--safe-area-inset-top,env(safe-area-inset-top)))] z-20 mb-5 flex items-center justify-between gap-4 p-4 shadow-sm">
         <div>
           <p className="text-sm text-muted">{t(UI.builder.length)}</p>
           <p className="font-display text-3xl font-extrabold tabular" aria-live="polite">
