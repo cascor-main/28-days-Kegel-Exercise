@@ -41,7 +41,8 @@ android {
             if (System.getenv("ANDROID_KEYSTORE_PATH")) {
                 signingConfig signingConfigs.release
             }
-            minifyEnabled true
+            // The app is almost entirely web assets; R8 shrinking would save little and risks stripping plugin classes.
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

@@ -113,7 +113,7 @@ Differences from the browser version:
 - **Voice guidance:** uses the phone's text-to-speech engine.
 - **Export and calendar file:** open the Android share sheet (save to Files, Drive, email, and so on) instead of downloading.
 
-Signing: the APK is currently signed with a debug key that changes on every build. Android only installs an update over an existing copy when the key matches, so before installing a newer build, **export your progress** (Settings → Data), uninstall the old app, install the new one, and import. The Gradle config already reads a permanent release key from `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD` for when one is set up.
+Signing: releases are signed with a permanent key, so a newer APK installs over the old one and keeps your progress. The key lives only in four repository secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) and in the owner's private backup, never in the repository. Without those secrets the workflow builds a debug-signed APK as a workflow artifact and publishes no release. Keep the backup safe: if the key is lost, installed copies cannot be updated in place again.
 
 Building locally needs Node 24, JDK 21 and the Android SDK:
 
