@@ -324,8 +324,12 @@ export const UI = {
       'Browser reminders appear while Kegel 28 is open or running in the background. For reliable reminders, add the calendar file to your phone’s calendar.',
       'Lumalabas ang browser reminders habang bukas o tumatakbo sa background ang Kegel 28. Para sa maaasahang paalala, idagdag ang calendar file sa kalendaryo ng iyong telepono.',
     ),
+    reminderHowApp: l(
+      'The reminder arrives at the chosen time every day, even when Kegel 28 is closed.',
+      'Darating ang paalala sa napiling oras araw-araw, kahit nakasara ang Kegel 28.',
+    ),
     calendar: l('Download calendar reminder', 'I-download ang paalala sa kalendaryo'),
-    notifDenied: l('Notifications are blocked in your browser settings. You can still use the calendar reminder.', 'Naka-block ang notipikasyon sa browser settings. Magagamit pa rin ang paalala sa kalendaryo.'),
+    notifDenied: l('Notifications are blocked in your browser or phone settings. You can still use the calendar reminder.', 'Naka-block ang notipikasyon sa settings ng browser o telepono. Magagamit pa rin ang paalala sa kalendaryo.'),
     notifUnsupported: l('This browser does not support notifications. Use the calendar reminder instead.', 'Hindi sinusuportahan ng browser na ito ang notipikasyon. Gamitin ang paalala sa kalendaryo.'),
     personal: l('Your guide', 'Iyong gabay'),
     anatomy: l('Anatomy guide', 'Anatomy guide'),

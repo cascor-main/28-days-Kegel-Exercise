@@ -3,6 +3,8 @@
  * and vibration. Every feature is detected and degrades silently.
  */
 import type { Lang } from '../i18n/types';
+import { isNative } from '../native/platform';
+import { loadNativeVoices, nativeHasLanguage, nativeSpeak, nativeStopSpeech } from '../native/speech';
 
 let ctx: AudioContext | null = null;
 
@@ -18,7 +20,7 @@ function audio(): AudioContext | null {
 /** Call from a user gesture (e.g. the Start button) so browsers allow sound later. */
 export function unlockAudio() {
   audio();
-  if (speechSupported()) window.speechSynthesis.getVoices();
+  if (!isNative() && speechSupported()) window.speechSynthesis.getVoices();
 }
 
 function tone(freqs: number[], dur = 0.22, gap = 0.16, volume = 0.12) {
@@ -76,20 +78,31 @@ export function vibrate(kind: CueKind) {
   if (p) navigator.vibrate(p);
 }
 
-export const speechSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const webSpeech = () => typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+export const speechSupported = () => isNative() || webSpeech();
+if (isNative()) loadNativeVoices();
+
+const LANG_PREFIXES: Record<Lang, string[]> = { en: ['en'], fil: ['fil', 'tl'] };
 
 function voiceFor(lang: Lang): SpeechSynthesisVoice | undefined {
+  if (!webSpeech()) return undefined;
   const voices = window.speechSynthesis.getVoices();
-  const wanted = lang === 'fil' ? ['fil', 'tl'] : ['en'];
+  const wanted = LANG_PREFIXES[lang];
   return voices.find((v) => wanted.some((w) => v.lang.toLowerCase().startsWith(w)));
 }
 
 export function hasVoiceFor(lang: Lang): boolean {
+  if (isNative()) return nativeHasLanguage(LANG_PREFIXES[lang]);
   return speechSupported() && !!voiceFor(lang);
 }
 
 /** Speak a short cue. Falls back to the English text when no Filipino voice exists. */
 export function speak(text: { en: string; fil: string }, lang: Lang, rate = 0.95) {
+  if (isNative()) {
+    const nativeLang: Lang = lang === 'fil' && !nativeHasLanguage(LANG_PREFIXES.fil) ? 'en' : lang;
+    nativeSpeak(text[nativeLang], nativeLang === 'fil' ? 'fil-PH' : 'en-US', rate);
+    return;
+  }
   if (!speechSupported()) return;
   const synth = window.speechSynthesis;
   synth.cancel();
@@ -104,5 +117,6 @@ export function speak(text: { en: string; fil: string }, lang: Lang, rate = 0.95
 }
 
 export function stopSpeech() {
-  if (speechSupported()) window.speechSynthesis.cancel();
+  if (isNative()) nativeStopSpeech();
+  else if (webSpeech()) window.speechSynthesis.cancel();
 }

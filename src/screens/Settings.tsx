@@ -20,6 +20,7 @@ import { dateKey } from '../store/db';
 import { isStandalone, useInstallPrompt } from '../app/effects';
 import pkg from '../../package.json';
 import { NotFound } from './NotFound';
+import { isNative } from '../native/platform';
 
 function Group({ title, children, id }: { title: string; children: React.ReactNode; id: string }) {
   return (
@@ -185,7 +186,7 @@ export function SettingsScreen() {
         </Row>
         <Toggle label={t(UI.settings.discreet)} hint={t(UI.settings.discreetHint)} checked={s.reminder.discreet} onChange={(v) => set({ reminder: { ...s.reminder, discreet: v } })} />
         <Row>
-          <p className="mb-3 text-sm text-muted">{t(UI.settings.reminderHow)}</p>
+          <p className="mb-3 text-sm text-muted">{t(isNative() ? UI.settings.reminderHowApp : UI.settings.reminderHow)}</p>
           <Button
             variant="secondary"
             size="sm"

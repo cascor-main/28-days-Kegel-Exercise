@@ -2,7 +2,7 @@
   "name": "kegel-28",
   "private": true,
   "version": "1.0.0",
-  "description": "Kegel 28 — a free, private, offline 28-day pelvic floor training PWA.",
+  "description": "Kegel 28 \u2014 a free, private, offline 28-day pelvic floor training PWA.",
   "type": "module",
   "license": "MIT",
   "scripts": {
@@ -16,12 +16,20 @@
     "icons": "node scripts/render-icons.mjs",
     "captions": "node scripts/render-videos.mjs --captions-only",
     "screenshots": "node scripts/screenshots.mjs",
-    "videos": "node scripts/render-videos.mjs"
+    "videos": "node scripts/render-videos.mjs",
+    "android:assets": "node scripts/render-android-assets.mjs && capacitor-assets generate --android --iconBackgroundColor \"#087F78\" --iconBackgroundColorDark \"#087F78\" --splashBackgroundColor \"#F8FAF9\" --splashBackgroundColorDark \"#0D191E\"",
+    "android:sync": "npm run build && cap sync android"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
+    "@capacitor-community/text-to-speech": "^9.0.0",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
     "@fontsource-variable/inter": "^5.3.2",
     "@fontsource-variable/manrope": "^5.3.2",
     "dexie": "^4.4.7",
@@ -32,6 +40,8 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
     "@playwright/test": "1.63.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/react": "^16.3.3",

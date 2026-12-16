@@ -18,6 +18,7 @@ import { LearnScreen, ArticleScreen, LessonScreen, ReferencesScreen } from './sc
 import { SettingsScreen, InfoScreen } from './screens/Settings';
 import { OnboardingScreen } from './screens/Onboarding';
 import { NotFound } from './screens/NotFound';
+import { isNative } from './native/platform';
 
 
 function Routes() {
@@ -78,7 +79,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>
       <Routes />
-      <UpdatePrompt />
+      {!isNative() && <UpdatePrompt />}
     </MotionConfig>
   );
 }

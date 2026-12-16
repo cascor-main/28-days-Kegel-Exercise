@@ -1,6 +1,8 @@
 import { db, type NoteRecord, type RecoveryRecord, type SessionRecord } from './db';
 import { DEFAULT_SETTINGS, settingsSnapshot, useSettings } from './settings';
 import { clearActive } from './active';
+import { isNative } from '../native/platform';
+import { nativeShareTextFile } from '../native/files';
 
 export const BACKUP_APP = 'kegel-28';
 export const BACKUP_VERSION = 1;
@@ -84,7 +86,11 @@ export async function deleteEverything() {
   useSettings.getState().resetAll();
 }
 
-export function downloadText(filename: string, text: string, type = 'application/json') {
+export async function downloadText(filename: string, text: string, type = 'application/json') {
+  if (isNative()) {
+    await nativeShareTextFile(filename, text);
+    return;
+  }
   const url = URL.createObjectURL(new Blob([text], { type }));
   const a = document.createElement('a');
   a.href = url;
