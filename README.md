@@ -7,6 +7,7 @@ Kegel 28 is a free, private, offline 28-day guided pelvic floor exercise program
 - **Completely free.** No ads, subscriptions, paywalls, accounts or premium tiers. All 28 days are open from the start.
 - **Private.** No backend, analytics or tracking. Settings, sessions and notes stay in the browser on your device (localStorage and IndexedDB). You can export, import or delete them at any time.
 - **Offline.** After the first visit, the app, all 8 animated lessons, the 12 lesson videos and the captions work without a connection.
+- **Animated demonstration.** The guided session shows a person doing the exercise in time with the timer, next to a magnified inside view of the pelvic floor lifting and letting go, with breathing cues. Each day page has the same demonstration as a looping animation, and lesson 2 is a full animated how-to video, including three common mistakes.
 - **English and Filipino**, light and dark themes, reduced motion, and screen-reader labels throughout.
 
 > Kegel 28 is an educational wellness tool. It is not a medical device and does not diagnose or treat any condition. The 28-day plan builds habits and teaches technique; it is **not clinically validated**. The illustrations are simplified and **pending clinical review**. See [docs/CLINICAL_REVIEW_CHECKLIST.md](docs/CLINICAL_REVIEW_CHECKLIST.md).
@@ -113,7 +114,7 @@ Differences from the browser version:
 - **Voice guidance:** uses the phone's text-to-speech engine.
 - **Export and calendar file:** open the Android share sheet (save to Files, Drive, email, and so on) instead of downloading.
 
-Signing: the APK is currently signed with a debug key that changes on every build. Android only installs an update over an existing copy when the key matches, so before installing a newer build, **export your progress** (Settings → Data), uninstall the old app, install the new one, and import. The Gradle config already reads a permanent release key from `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD` for when one is set up.
+Signing: releases are signed with a permanent key, so a newer APK installs over the old one and keeps your progress. The key lives only in four repository secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) and in the owner's private backup, never in the repository. Without those secrets the workflow builds a debug-signed APK as a workflow artifact and publishes no release. Keep the backup safe: if the key is lost, installed copies cannot be updated in place again.
 
 Building locally needs Node 24, JDK 21 and the Android SDK:
 

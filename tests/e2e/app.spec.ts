@@ -195,3 +195,27 @@ test('works offline after the first visit', async ({ page, context }) => {
   expect(cached).toBe(true);
   await context.setOffline(false);
 });
+
+test('day page shows an animated demonstration that can be paused', async ({ page }) => {
+  const errs = watchErrors(page);
+  await seed(page);
+  await page.goto('./#/day/3');
+  const demo = page.getByRole('img', { name: /Animated demonstration/ });
+  await demo.scrollIntoViewIfNeeded();
+  await expect(demo).toBeVisible();
+  const first = await demo.innerHTML();
+  await page.waitForTimeout(700);
+  expect(await demo.innerHTML()).not.toBe(first);
+  await page.getByRole('button', { name: 'Pause animation' }).click();
+  const paused = await demo.innerHTML();
+  await page.waitForTimeout(500);
+  expect(await demo.innerHTML()).toBe(paused);
+  errs.expectNone();
+});
+
+test('with reduced motion the demonstration starts paused', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await seed(page);
+  await page.goto('./#/day/3');
+  await expect(page.getByRole('button', { name: 'Play animation' })).toBeVisible();
+});
