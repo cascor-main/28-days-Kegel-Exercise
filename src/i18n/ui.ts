@@ -178,7 +178,10 @@ export const UI = {
       'Animated demonstration: a person squeezes and lifts the pelvic floor, holds, lets go fully and rests, breathing normally throughout. A magnified inside view shows the muscle lifting up and dropping back to rest.',
       'Animated na demonstrasyon: pinipisil at iniaangat ng tao ang pelvic floor, hinahawakan, binibitawan nang lubos at nagpapahinga, habang patuloy na humihinga nang normal. Ipinapakita ng pinalaking tanaw sa loob ang pag-angat ng kalamnan at pagbalik nito sa pahinga.',
     ),
-    note: l('Simplified illustration, not an exact anatomical drawing.', 'Pinasimpleng ilustrasyon, hindi eksaktong guhit ng anatomiya.'),
+    note: l(
+      'Simplified illustration. The movement is enlarged so it is easy to see; the real movement is small and happens inside.',
+      'Pinasimpleng ilustrasyon. Pinalaki ang galaw para madaling makita; maliit at nasa loob ang totoong galaw.',
+    ),
   },
   player: {
     rep: l('Squeeze {n} of {m}', 'Pisil {n} sa {m}'),

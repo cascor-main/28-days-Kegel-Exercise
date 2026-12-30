@@ -383,7 +383,7 @@ const v02: LessonTimeline = {
                 {lang === 'en' ? 'Pelvic floor muscles' : 'Mga kalamnan ng pelvic floor'}
               </Txt>
               <Txt x={P.cx} y={P.cy + P.r + 38} anchor="middle" size={12} weight={600} color={C.muted} opacity={legendO}>
-                {lang === 'en' ? 'Dashed line: resting position' : 'Putol-putol na linya: posisyon sa pahinga'}
+                {lang === 'en' ? 'Dashed line: resting position · movement enlarged' : 'Putol-putol na linya: pahinga · pinalaki ang galaw'}
               </Txt>
             </>
           )}

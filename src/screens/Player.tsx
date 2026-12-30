@@ -319,7 +319,7 @@ function Session({ setup }: { setup: Setup }) {
           </svg>
 
           <p className="col-start-2 mt-1 max-w-xs text-[1.05rem] text-ink lg:mt-3 lg:text-center">{hint}</p>
-          <p className="col-start-2 self-start mt-1 text-sm font-semibold text-muted lg:text-center">
+          <p className="col-start-2 mt-1 self-start text-sm font-semibold text-muted lg:self-center lg:text-center">
             {relaxBlock
               ? st.phase.rep > 0 && t(UI.player.breath, { n: st.phase.rep, m: st.phase.repsInBlock })
               : st.phase.rep > 0
