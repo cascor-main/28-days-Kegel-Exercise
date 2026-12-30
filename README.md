@@ -7,6 +7,7 @@ Kegel 28 is a free, private, offline 28-day guided pelvic floor exercise program
 - **Completely free.** No ads, subscriptions, paywalls, accounts or premium tiers. All 28 days are open from the start.
 - **Private.** No backend, analytics or tracking. Settings, sessions and notes stay in the browser on your device (localStorage and IndexedDB). You can export, import or delete them at any time.
 - **Offline.** After the first visit, the app, all 8 animated lessons, the 12 lesson videos and the captions work without a connection.
+- **Animated demonstration.** The guided session shows a person doing the exercise in time with the timer, next to a magnified inside view of the pelvic floor lifting and letting go, with breathing cues. Each day page has the same demonstration as a looping animation, and lesson 2 is a full animated how-to video, including three common mistakes.
 - **English and Filipino**, light and dark themes, reduced motion, and screen-reader labels throughout.
 
 > Kegel 28 is an educational wellness tool. It is not a medical device and does not diagnose or treat any condition. The 28-day plan builds habits and teaches technique; it is **not clinically validated**. The illustrations are simplified and **pending clinical review**. See [docs/CLINICAL_REVIEW_CHECKLIST.md](docs/CLINICAL_REVIEW_CHECKLIST.md).

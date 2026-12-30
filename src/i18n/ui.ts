@@ -170,6 +170,16 @@ export const UI = {
     limits: l('Limits are deliberately conservative: holds up to 10 s, up to 15 repetitions, up to 3 sets.', 'Sinadyang konserbatibo ang limitasyon: hawak hanggang 10 s, hanggang 15 ulit, hanggang 3 sets.'),
     saved: l('Settings are saved on this device.', 'Naka-save sa device na ito ang setting.'),
   },
+  demo: {
+    watch: l('Watch how to do it', 'Panoorin kung paano gawin'),
+    play: l('Play animation', 'I-play ang animation'),
+    pause: l('Pause animation', 'I-pause ang animation'),
+    alt: l(
+      'Animated demonstration: a person squeezes and lifts the pelvic floor, holds, lets go fully and rests, breathing normally throughout. A magnified inside view shows the muscle lifting up and dropping back to rest.',
+      'Animated na demonstrasyon: pinipisil at iniaangat ng tao ang pelvic floor, hinahawakan, binibitawan nang lubos at nagpapahinga, habang patuloy na humihinga nang normal. Ipinapakita ng pinalaking tanaw sa loob ang pag-angat ng kalamnan at pagbalik nito sa pahinga.',
+    ),
+    note: l('Simplified illustration, not an exact anatomical drawing.', 'Pinasimpleng ilustrasyon, hindi eksaktong guhit ng anatomiya.'),
+  },
   player: {
     rep: l('Squeeze {n} of {m}', 'Pisil {n} sa {m}'),
     breath: l('Breath {n} of {m}', 'Hininga {n} sa {m}'),

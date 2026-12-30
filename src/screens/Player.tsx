@@ -11,8 +11,8 @@ import { clearActive, loadActive, saveActive } from '../store/active';
 import { planFor } from '../store/plans';
 import { navigate } from '../app/router';
 import { playTone, speak, stopSpeech, unlockAudio, vibrate, vibrationSupported, speechSupported } from '../engine/cues';
-import { Button, Dialog, IconButton } from '../components/ui';
-import { Figure, Inset } from '../animation/art';
+import { Button, cx, Dialog, IconButton } from '../components/ui';
+import { DEMO_VIEWBOX, ExerciseDemo, naturalBreath } from '../animation/ExerciseDemo';
 import { useReducedMotion } from '../lib/useReducedMotion';
 
 interface Setup {
@@ -290,15 +290,15 @@ function Session({ setup }: { setup: Setup }) {
       </div>
 
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center gap-4 px-4 py-4 lg:flex-row lg:gap-12">
-        <div className="flex flex-col items-center">
-          <div className="mb-3 flex items-center gap-2" style={{ color }}>
+        <div className="grid w-full max-w-md grid-cols-[auto_1fr] items-center gap-x-4 lg:flex lg:max-w-none lg:w-auto lg:flex-col lg:items-center">
+          <div className="col-start-2 row-start-1 flex items-center gap-2 self-end lg:mb-3" style={{ color }}>
             <Icon size={26} strokeWidth={2.5} aria-hidden />
-            <h1 className="font-display text-[clamp(1.5rem,6vw,2.1rem)] font-extrabold tracking-wide" aria-live="assertive">
+            <h1 className="font-display text-[clamp(1.2rem,5.4vw,2.1rem)] leading-tight font-extrabold tracking-wide" aria-live="assertive">
               {t(PHASE_LABEL[kind])}
             </h1>
           </div>
 
-          <svg viewBox="-150 -150 300 300" className="w-[min(78vw,320px)]" role="timer" aria-label={t(UI.player.timerLabel, { phase: t(PHASE_LABEL[kind]), s: Math.ceil(remaining) })}>
+          <svg viewBox="-150 -150 300 300" className="col-start-1 row-span-3 row-start-1 w-[min(34vw,140px)] lg:w-[300px]" role="timer" aria-label={t(UI.player.timerLabel, { phase: t(PHASE_LABEL[kind]), s: Math.ceil(remaining) })}>
             <circle r={R + 14} fill="none" stroke="var(--k-surface-2)" strokeWidth={8} />
             <circle
               r={R + 14}
@@ -318,8 +318,8 @@ function Session({ setup }: { setup: Setup }) {
             </text>
           </svg>
 
-          <p className="mt-3 max-w-xs text-center text-[1.05rem] text-ink">{hint}</p>
-          <p className="mt-1 text-center text-sm font-semibold text-muted">
+          <p className="col-start-2 mt-1 max-w-xs text-[1.05rem] text-ink lg:mt-3 lg:text-center">{hint}</p>
+          <p className="col-start-2 self-start mt-1 text-sm font-semibold text-muted lg:text-center">
             {relaxBlock
               ? st.phase.rep > 0 && t(UI.player.breath, { n: st.phase.rep, m: st.phase.repsInBlock })
               : st.phase.rep > 0
@@ -330,15 +330,25 @@ function Session({ setup }: { setup: Setup }) {
           </p>
         </div>
 
-        {/* Live muscle demonstration synced to the timer */}
-        <div className="flex items-center gap-2" aria-hidden="true">
-          <svg viewBox="0 0 300 260" className="w-[min(40vw,190px)]">
-            <Figure pose={st.phase.position} breath={relaxBlock ? breathAmt * 2 - 1 : 0} pelvisGlow={e} />
+        {/* Live, animated demonstration synced to the timer: the person, and the pelvic floor lifting and letting go. */}
+        {(['tall', 'wide'] as const).map((layout) => (
+          <svg
+            key={layout}
+            viewBox={DEMO_VIEWBOX[layout]}
+            className={cx('k-stage w-full rounded-[var(--radius-card)] bg-[var(--a-paper)]', layout === 'tall' ? 'max-w-[420px] lg:hidden' : 'hidden max-w-[560px] lg:block')}
+            aria-hidden="true"
+          >
+            <ExerciseDemo
+              layout={layout}
+              pose={st.phase.position}
+              anatomy={settings.anatomy}
+              lift={relaxBlock ? -0.15 * breathAmt : e}
+              breath={relaxBlock && kind === 'relax' ? breathAmt * 2 - 1 : naturalBreath(elapsed / 1000)}
+              motion={!relaxBlock && kind === 'lift' ? 'up' : !relaxBlock && kind === 'relax' && st.phaseElapsed < 1600 ? 'down' : 'none'}
+              t={reduced ? 0 : elapsed / 1000}
+            />
           </svg>
-          <svg viewBox="0 0 220 220" className="w-[min(34vw,160px)]">
-            <Inset cx={110} cy={110} r={104} anatomy={settings.anatomy} engagement={relaxBlock ? -0.2 * breathAmt : e} glow={e} mirror />
-          </svg>
-        </div>
+        ))}
       </main>
 
       {hiddenPause && !clock.running && (

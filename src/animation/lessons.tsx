@@ -26,6 +26,8 @@ import {
   type Zone,
 } from './art';
 import { breathWave, Callout, cycles, inWin, PhaseTag, smooth, TitleArt, TitleCard, Txt, win } from './kit';
+import { DEMO_PANEL, ExerciseDemo, type DemoMistake, type DemoMotion } from './ExerciseDemo';
+import { engagementFor, LIFT_SEC } from '../engine/schedule';
 
 export interface Cue {
   start: number;
@@ -246,49 +248,145 @@ const v01: LessonTimeline = {
 
 /* ---------------------------------------------------------------- v02 */
 
-const v02Cycles = (t: number) => cycles(t, 10, 2, 5, 6);
+/** One repetition starting at `start`: lift, hold, let go, rest (seconds). */
+function v02Rep(t: number, start: number, holdSec = 3.5, relaxSec = 4, restSec = 3) {
+  const steps: { kind: 'lift' | 'hold' | 'relax' | 'rest'; sec: number }[] = [
+    { kind: 'lift', sec: LIFT_SEC },
+    { kind: 'hold', sec: holdSec },
+    { kind: 'relax', sec: relaxSec },
+    { kind: 'rest', sec: restSec },
+  ];
+  let s = start;
+  for (const step of steps) {
+    if (t >= s && t < s + step.sec) {
+      const el = t - s;
+      const lift = engagementFor(step.kind, el * 1000, step.sec * 1000);
+      const motion: DemoMotion = step.kind === 'lift' ? 'up' : step.kind === 'relax' && el < 1.6 ? 'down' : 'none';
+      return { kind: step.kind, lift, motion, remaining: step.sec - el, active: true };
+    }
+    s += step.sec;
+  }
+  return { kind: 'rest' as const, lift: 0, motion: 'none' as DemoMotion, remaining: 0, active: false };
+}
+
+const V02_REPS = [16, 29, 57.2];
+const V02_MISTAKES: { start: number; mistake: DemoMistake; wrong: L; right: L }[] = [
+  { start: 41, mistake: 'breath', wrong: { en: 'Holding your breath', fil: 'Pinipigilan ang hininga' }, right: { en: 'Keep breathing normally', fil: 'Patuloy na huminga nang normal' } },
+  { start: 46.5, mistake: 'tense', wrong: { en: 'Squeezing buttocks, thighs or belly', fil: 'Pinipisil ang puwit, hita o tiyan' }, right: { en: 'Only the pelvic floor works', fil: 'Ang pelvic floor lang ang gumagalaw' } },
+  { start: 52, mistake: 'push', wrong: { en: 'Pushing down or straining', fil: 'Umiire pababa o pumupwersa' }, right: { en: 'Lift up and in instead', fil: 'Sa halip, iangat papasok at pataas' } },
+];
+
+function v02State(t: number) {
+  for (const start of V02_REPS) {
+    const r = v02Rep(t, start);
+    if (r.active) return { ...r, mistake: null as DemoMistake | null, mistakeO: 0, corrected: false, label: null as L | null };
+  }
+  for (const m of V02_MISTAKES) {
+    if (t >= m.start && t < m.start + 5.5) {
+      const el = t - m.start;
+      const corrected = el >= 2.8;
+      const mistakeO = smooth(el / 0.4) * (1 - smooth((el - 5.1) / 0.4));
+      let lift = smooth(el / 0.8);
+      let motion: DemoMotion = 'none';
+      if (m.mistake === 'push') {
+        lift = corrected ? smooth((el - 2.8) / 1) : -0.45 * smooth(el / 0.8);
+        motion = corrected ? (el < 4 ? 'up' : 'none') : 'down';
+      } else if (el < 0.8) motion = 'up';
+      return { kind: 'hold' as const, lift: lift * (1 - smooth((el - 4.8) / 0.6)), motion, remaining: 0, active: true, mistake: m.mistake, mistakeO, corrected, label: corrected ? m.right : m.wrong };
+    }
+  }
+  return { kind: 'rest' as const, lift: 0, motion: 'none' as DemoMotion, remaining: 0, active: false, mistake: null, mistakeO: 0, corrected: false, label: null };
+}
+
 const v02: LessonTimeline = {
   id: 'v02',
-  duration: 44,
+  duration: 70,
   cues: () => [
-    { start: 0, end: 4, text: { en: 'How to perform a Kegel.', fil: 'Paano gawin ang Kegel.' } },
-    { start: 4, end: 10, text: { en: 'Imagine you are trying to stop yourself from passing wind.', fil: 'Isipin na pinipigilan mo ang sarili sa pag-utot.' } },
-    { start: 10, end: 15, text: { en: 'Gently squeeze and lift inward and upward. Keep breathing.', fil: 'Dahan-dahang pisilin at iangat papasok at pataas. Patuloy na huminga.' } },
-    { start: 15, end: 21, text: { en: 'Then release completely and let the muscles rest.', fil: 'Pagkatapos, bitawan nang lubos at hayaang magpahinga ang kalamnan.' } },
-    { start: 21, end: 26, text: { en: 'Again: lift, and hold softly.', fil: 'Muli: iangat, at hawakan nang banayad.' } },
-    { start: 26, end: 32, text: { en: 'Release fully. Feel the muscles soften.', fil: 'Bitawan nang buo. Damhin ang paglambot ng kalamnan.' } },
-    { start: 32, end: 38, text: { en: 'Rest for at least as long as you squeezed.', fil: 'Magpahinga nang kahit kasinghaba ng pagpisil.' } },
-    { start: 38, end: 44, text: { en: 'The movement is small and inside. Nothing should push down or bulge.', fil: 'Maliit at nasa loob ang galaw. Walang dapat umiri pababa o umumbok.' } },
+    { start: 0, end: 4, text: { en: 'How to do a Kegel, step by step.', fil: 'Paano gawin ang Kegel, hakbang-hakbang.' } },
+    { start: 4, end: 10, text: { en: 'Lie on your back with your knees bent. Breathe normally.', fil: 'Humiga nang nakatihaya, nakabaluktot ang tuhod. Huminga nang normal.' } },
+    { start: 10, end: 16, text: { en: 'The circle shows the inside view: the pelvic floor is a sling of muscle under your organs.', fil: 'Ipinapakita ng bilog ang loob: ang pelvic floor ay parang duyan ng kalamnan sa ilalim ng mga organ.' } },
+    { start: 16, end: 17.5, text: { en: 'Squeeze and lift, up and in, as if holding in wind.', fil: 'Pisilin at iangat, papasok at pataas, na parang pinipigilan ang utot.' } },
+    { start: 17.5, end: 21, text: { en: 'Hold gently. Keep breathing.', fil: 'Hawakan nang banayad. Patuloy na huminga.' } },
+    { start: 21, end: 25, text: { en: 'Let go completely. The muscle drops back to rest.', fil: 'Bitawan nang lubos. Bumabalik sa pahinga ang kalamnan.' } },
+    { start: 25, end: 29, text: { en: 'Rest before the next one.', fil: 'Magpahinga bago ang susunod.' } },
+    { start: 29, end: 33, text: { en: 'Again: lift, and hold softly.', fil: 'Muli: iangat, at hawakan nang malambot.' } },
+    { start: 33, end: 38, text: { en: 'Release fully. Relaxing matters as much as squeezing.', fil: 'Bitawan nang buo. Kasinghalaga ng pagpisil ang pagrelaks.' } },
+    { start: 38, end: 41, text: { en: 'Now three common mistakes.', fil: 'Ngayon, tatlong karaniwang pagkakamali.' } },
+    { start: 41, end: 46.5, text: { en: 'Don’t hold your breath. Breathe normally while you squeeze.', fil: 'Huwag pigilan ang hininga. Huminga nang normal habang pumipisil.' } },
+    { start: 46.5, end: 52, text: { en: 'Keep your buttocks, thighs and belly relaxed.', fil: 'Panatilihing relaks ang puwit, hita at tiyan.' } },
+    { start: 52, end: 57.2, text: { en: 'Never push down or strain. The movement is up and in.', fil: 'Huwag umiri pababa o pumwersa. Pataas at papasok ang galaw.' } },
+    { start: 57.2, end: 70, text: { en: 'Lift, hold, let go, rest. Stop if anything hurts.', fil: 'Iangat, hawakan, bitawan, magpahinga. Huminto kung may masakit.' } },
   ],
   render: (t, { anatomy, lang }) => {
-    const c = v02Cycles(t);
-    const sagO = win(t, 4.2, 45, 0.5);
-    const hint = t >= 4 && t < 10 ? 0.25 * smooth((t - 6) / 2) * (1 - smooth((t - 9) / 1)) : 0;
-    const e = Math.max(c.e, hint);
-    const arrowsO = c.phase === 'lift' || c.phase === 'hold' ? 1 : 0;
-    const traceO = win(t, 10, 45, 0.5);
+    const st = v02State(t);
+    const figureO = win(t, 4.2, 71, 0.6);
+    const panelO = win(t, 10.2, 71, 0.6);
+    const breath = st.mistake === 'breath' && !st.corrected ? 0.6 : breathWave(t, 5);
+    const P = DEMO_PANEL;
+    const tagKind = st.active && !st.mistake ? st.kind : t >= 4 && t < 16 ? 'ready' : 'idle';
+    const tagLabel: Record<string, L> = {
+      ready: { en: 'GET READY', fil: 'MAGHANDA' },
+      lift: { en: 'SQUEEZE & LIFT', fil: 'PISILIN AT IANGAT' },
+      hold: { en: 'HOLD', fil: 'HAWAKAN' },
+      relax: { en: 'LET GO', fil: 'BITAWAN' },
+      rest: { en: 'REST', fil: 'MAGPAHINGA' },
+    };
+    const countdown = st.active && !st.mistake && (st.kind === 'hold' || st.kind === 'relax' || st.kind === 'rest') ? Math.ceil(st.remaining - 0.001) : null;
+    const legendO = panelO * (Math.abs(st.lift) > 0.06 ? 1 : 0);
     return {
       art: (
         <>
           <TitleArt t={t} a={0} b={3.6} />
-          {sagittalArt(anatomy, e, Math.max(e, win(t, 4.5, 9.5) * 0.3) * sagO, sagO, { dir: 'up', o: arrowsO })}
-          {traceO > 0 && (
-            <g opacity={traceO}>
-              <rect x={24} y={80} width={150} height={72} rx={10} fill={C.paper} stroke={C.outline} strokeWidth={1.2} />
-              <Trace x={36} y={106} w={126} h={34} samples={traceSamples(t, (tt) => v02Cycles(tt).e, 10)} color={c.phase === 'relax' ? C.blue : C.teal} />
-            </g>
+          {figureO > 0 && (
+            <ExerciseDemo
+              pose="lying"
+              anatomy={anatomy}
+              lift={st.lift}
+              breath={breath}
+              motion={st.motion}
+              t={t}
+              panel={panelO}
+              figure={figureO}
+              breathCue={win(t, 4.5, 71) * (t < 16 || st.mistake === 'breath' ? 1 : 0.7)}
+              mistake={st.mistake}
+              mistakeStrength={st.mistakeO}
+              corrected={st.corrected}
+            />
           )}
         </>
       ),
       text: (
         <>
-          {title('02', lang, t, { en: 'How to Perform a Kegel', fil: 'Paano Gawin ang Kegel' }, { en: 'Lift gently, hold softly, release completely', fil: 'Iangat nang banayad, hawakan nang malambot, bitawan nang lubos' })}
-          {sagO > 0 && sagittalLabels(anatomy, e, lang, { bones: win(t, 4.5, 45) * 0.9, organs: 0, floor: win(t, 4.5, 45) })}
-          {phaseTag(t, c, lang)}
-          {inWin(t, 32, 38) && <PhaseTag x={24} y={60} kind="rest" label={PHASE_LABEL.rest[lang]} />}
-          <Txt x={36} y={97} anchor="start" size={11} weight={600} color={C.muted} opacity={win(t, 10, 45, 0.5)}>
-            {lang === 'en' ? 'Effort over time' : 'Lakas sa paglipas ng oras'}
-          </Txt>
+          {title('02', lang, t, { en: 'How to Do a Kegel', fil: 'Paano Gawin ang Kegel' }, { en: 'An animated, step-by-step demonstration', fil: 'Animated na demonstrasyon, hakbang-hakbang' })}
+          {tagKind !== 'idle' && <PhaseTag x={24} y={46} kind={tagKind as 'ready'} label={tagLabel[tagKind]![lang]} />}
+          {countdown !== null && countdown > 0 && (
+            <Txt x={24} y={96} size={40} weight={800} display opacity={0.9}>
+              {String(countdown)}
+            </Txt>
+          )}
+          {st.label && (
+            <Txt x={24} y={52} size={17} weight={800} display color={st.corrected ? C.teal : C.warn} opacity={st.mistakeO}>
+              {(st.corrected ? '✓ ' : '✗ ') + st.label[lang]}
+            </Txt>
+          )}
+          {inWin(t, 38, 41) && (
+            <Txt x={24} y={52} size={18} weight={800} display color={C.ink} opacity={win(t, 38, 41, 0.3)}>
+              {lang === 'en' ? 'Common mistakes' : 'Karaniwang pagkakamali'}
+            </Txt>
+          )}
+          {panelO > 0 && (
+            <>
+              <Txt x={P.cx} y={P.cy - P.r - 10} anchor="middle" size={13} weight={700} color={C.muted} opacity={panelO}>
+                {lang === 'en' ? 'Inside view' : 'Tanaw sa loob'}
+              </Txt>
+              <Txt x={P.cx} y={P.cy + P.r + 20} anchor="middle" size={13} weight={700} color={C.ink} opacity={panelO}>
+                {lang === 'en' ? 'Pelvic floor muscles' : 'Mga kalamnan ng pelvic floor'}
+              </Txt>
+              <Txt x={P.cx} y={P.cy + P.r + 38} anchor="middle" size={12} weight={600} color={C.muted} opacity={legendO}>
+                {lang === 'en' ? 'Dashed line: resting position' : 'Putol-putol na linya: posisyon sa pahinga'}
+              </Txt>
+            </>
+          )}
         </>
       ),
     };

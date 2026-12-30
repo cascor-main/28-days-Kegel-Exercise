@@ -25,6 +25,7 @@ Reviewer: ______________________  Qualification: ______________________  Date: _
 - [ ] All 8 lessons and 12 videos (v01 and v02 have male, female and general versions). Muscle movement must not be exaggerated, and labels must be correct: bladder, bowel/rectum, uterus, vagina, prostate, pubic bone, tailbone, pelvic floor.
 - [ ] The relative position of organs in the simplified sagittal and frontal views.
 - [ ] Lesson 7 (common mistakes): breath-holding, glute squeezing, thigh squeezing, belly bracing, pushing down, not relaxing fully.
+- [ ] The animated exercise demonstration (`src/animation/ExerciseDemo.tsx`), used in lesson 2, in the guided session and as the looping demo on each day. Its inside view deliberately **enlarges** the lift so it is visible on a phone, and says so on screen. Check that the enlargement does not mislead, that "lift up and in" and "let go fully" are shown correctly, and that the three mistake scenes (holding the breath; squeezing buttocks, thighs or belly; pushing down) are accurate.
 - [ ] Captions and transcripts for every lesson (`public/captions/*.vtt`).
 - [ ] The disclaimer "simplified educational illustration — not an exact anatomical drawing" is appropriate.
 

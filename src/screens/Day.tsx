@@ -8,6 +8,7 @@ import { getLesson } from '../data/lessons';
 import { POSITION_LABEL } from '../data/phases';
 import { Button, Notice, Panel, SectionTitle, Stepper, Toggle } from '../components/ui';
 import { PositionIllustration } from '../components/Illustrations';
+import { DemoLoop } from '../components/DemoLoop';
 import { PlanSummary } from '../components/PlanSummary';
 import { NoteEditor } from '../components/NoteEditor';
 import { LessonPlayer } from '../animation/LessonPlayer';
@@ -32,6 +33,8 @@ export function DayScreen({ n }: { n: number }) {
   if (prefs?.easier) base = easierPlan(base);
   const defs = adjustableDefaults(base);
   const relaxOnly = !!prefs?.relaxOnly;
+  // Breathing-only sessions have no squeeze to demonstrate.
+  const breathingOnly = relaxOnly || plan.blocks.every((b) => b.kind === 'relaxation');
   const done = lastCompletion(sessions, n);
   const lesson = getLesson(day.lessonId);
   const week = WEEKS.find((w) => w.week === day.week)!;
@@ -63,6 +66,7 @@ export function DayScreen({ n }: { n: number }) {
 
       <Panel className="mb-5 p-5" aria-labelledby="steps">
         <SectionTitle id="steps">{t(UI.day.steps)}</SectionTitle>
+        {!breathingOnly && <DemoLoop position={plan.blocks[0]?.position ?? day.position} className="mb-4" />}
         <ol className="grid gap-3">
           {day.steps.map((s, i) => (
             <li key={i} className="flex gap-3">
@@ -72,7 +76,7 @@ export function DayScreen({ n }: { n: number }) {
           ))}
         </ol>
         <div className="mt-5 flex items-center gap-4 rounded-[var(--radius-control)] bg-surface-2 px-3 py-2">
-          <PositionIllustration position={plan.blocks[0]?.position ?? day.position} className="h-20 w-24 shrink-0" />
+          {breathingOnly && <PositionIllustration position={plan.blocks[0]?.position ?? day.position} className="h-20 w-24 shrink-0" />}
           <div>
             <p className="text-sm text-muted">{t(UI.day.position)}</p>
             <p className="font-semibold">{t(POSITION_LABEL[plan.blocks[0]?.position ?? day.position])}</p>
